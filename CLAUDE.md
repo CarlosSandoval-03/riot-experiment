@@ -9,19 +9,29 @@ Playground for the Riot Games API. Python 3.15, managed with uv.
 - `uv run mypy`: type check `src` and `tests`
 - `uvx basedpyright`: strict check used by the editor (Zed)
 - `uv run ruff check --fix && uv run ruff format`: lint and format
-- `uv run riot-experiment "Name#TAG"`: call the real API
+- `uv run riot-experiment player-summary "Name#TAG"`: call the real API
 
 Run the tests, mypy, basedpyright and ruff before calling a change done.
 
 ## Layout
 
-- `src/riot_experiment/client.py`: HTTP requests, retries and error mapping
+- `src/riot_experiment/main.py`: pipeline definitions and the `PIPELINES` registry, nothing else
+- `extract.py`: steps that combine several API requests
+- `transform.py`: pure computations on data in memory
+- `report.py`: formatting and printing
+- `cli.py`: argument parsing, error reporting and running the chosen pipeline
+- `client.py`: HTTP requests, retries and error mapping
 - `models.py`: Pydantic models for responses
 - `routing.py`: platforms and the regions they belong to
 - `config.py`: API key loading
 - `errors.py`: exceptions
-- `main.py`: command line interface; no HTTP details here
 - `tests/`: one file per module, with sample responses in `payloads.py`
+
+## Pipelines
+
+- A pipeline is a plain function that reads as a list of steps. Move loops, calculations and formatting into the step modules.
+- Give each pipeline a one-line docstring; the command line shows it as help.
+- When a step module gets too long, turn it into a package.
 
 ## Code
 

@@ -1,6 +1,6 @@
 # riot-experiment
 
-A small Python project for trying out the Riot Games API. It has a typed client for a few League of Legends endpoints and a command that prints a player's rank and recent matches.
+A small Python project for trying out the Riot Games API. It has a typed client for a few League of Legends endpoints and a command that runs small data analysis pipelines on them.
 
 ## Setup
 
@@ -16,10 +16,34 @@ Put your key in `.env`, which Git ignores. Development keys expire after 24 hour
 ## Command line
 
 ```sh
-uv run riot-experiment "Name#TAG" --platform la1 --matches 5
+uv run riot-experiment player-summary "Name#TAG"
+uv run riot-experiment champion-performance "Name#TAG" --platform la1 --matches 20
 ```
 
-The default platform is `la1` (LAN). `uv run riot-experiment --help` lists the others.
+`player-summary` shows rank and recent matches. `champion-performance` shows win rate and KDA per champion.
+
+The default platform is `la1` (LAN). `uv run riot-experiment player-summary --help` lists the others.
+
+## Adding a pipeline
+
+A pipeline is a function in `main.py` that takes a client and a `PlayerQuery` and chains steps:
+
+```python
+def champion_performance(client: RiotClient, query: PlayerQuery) -> None:
+    """Show win rate and KDA per champion over recent matches."""
+    account = client.get_account(query.game_name, query.tag_line)
+    matches = extract.recent_matches(client, account.puuid, query.match_count)
+    performances = transform.player_performances(matches, account.puuid)
+    stats = transform.stats_by_champion(performances)
+
+    report.print_section("Champions", map(report.format_champion_stats, stats))
+```
+
+Add it to `PIPELINES` in the same file and it becomes a command, with the docstring as its help text. The steps go in three modules:
+
+- `extract.py` fetches data that takes more than one request.
+- `transform.py` computes results, without requests or printing.
+- `report.py` formats and prints.
 
 ## From Python
 

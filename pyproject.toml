@@ -1,6 +1,6 @@
 [project]
 name = "riot-experiment"
-version = "0.1.0"
+version = "0.2.0"
 description = "Typed Python client and CLI for experimenting with the Riot Games API"
 readme = "README.md"
 authors = [
