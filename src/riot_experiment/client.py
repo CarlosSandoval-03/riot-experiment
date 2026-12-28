@@ -1,6 +1,7 @@
 import logging
 import time
 from collections.abc import Callable
+from http import HTTPStatus
 from types import TracebackType
 from typing import Self
 from urllib.parse import quote
@@ -88,7 +89,7 @@ class RiotClient:
         for _ in range(self._max_retries):
             # Riot omits Retry-After when the limit comes from an underlying service.
             retry_after = response.headers.get("Retry-After")
-            if response.status_code != httpx.codes.TOO_MANY_REQUESTS or retry_after is None:
+            if response.status_code != HTTPStatus.TOO_MANY_REQUESTS or retry_after is None:
                 break
             logger.warning("Rate limited, retrying in %s seconds", retry_after)
             self._sleep(float(retry_after))
@@ -102,11 +103,11 @@ def _raise_for_status(response: httpx.Response) -> None:
         return
     error_type: type[ApiError]
     match response.status_code:
-        case httpx.codes.UNAUTHORIZED | httpx.codes.FORBIDDEN:
+        case HTTPStatus.UNAUTHORIZED | HTTPStatus.FORBIDDEN:
             error_type = AuthenticationError
-        case httpx.codes.NOT_FOUND:
+        case HTTPStatus.NOT_FOUND:
             error_type = NotFoundError
-        case httpx.codes.TOO_MANY_REQUESTS:
+        case HTTPStatus.TOO_MANY_REQUESTS:
             error_type = RateLimitError
         case _:
             error_type = ApiError

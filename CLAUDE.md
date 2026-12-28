@@ -7,10 +7,11 @@ Playground for the Riot Games API. Python 3.15, managed with uv.
 - `uv sync`: install dependencies
 - `uv run pytest`: run tests with coverage
 - `uv run mypy`: type check `src` and `tests`
+- `uvx basedpyright`: strict check used by the editor (Zed)
 - `uv run ruff check --fix && uv run ruff format`: lint and format
 - `uv run riot-experiment "Name#TAG"`: call the real API
 
-Run the tests, mypy and ruff before calling a change done.
+Run the tests, mypy, basedpyright and ruff before calling a change done.
 
 ## Layout
 
@@ -25,7 +26,7 @@ Run the tests, mypy and ruff before calling a change done.
 ## Code
 
 - Write code, comments and documentation in English.
-- Type every function, tests included. mypy runs in strict mode. Avoid `Any`, and give a reason next to any `type: ignore`.
+- Type every function, tests included. mypy and basedpyright run in strict mode. Avoid `Any`, and give a reason next to any `type: ignore`.
 - Pick the simplest thing that works. Add an abstraction when a second real use appears.
 - Keep functions short and name things so the code reads without help.
 - Comment only what the code cannot say, such as an API quirk or the reason for an odd choice. Do not restate the code.

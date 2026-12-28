@@ -37,6 +37,12 @@ strict = true
 files = ["src", "tests"]
 plugins = ["pydantic.mypy"]
 
+[tool.basedpyright]
+include = ["src", "tests"]
+venvPath = "."
+venv = ".venv"
+typeCheckingMode = "strict"
+
 [tool.ruff]
 line-length = 100
 src = ["src", "tests"]

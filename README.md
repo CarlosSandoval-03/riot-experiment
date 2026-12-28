@@ -50,9 +50,12 @@ When Riot answers 429 with a `Retry-After` header, the client waits that long an
 ```sh
 uv run pytest
 uv run mypy
+uvx basedpyright
 uv run ruff check
 uv run ruff format
 ```
+
+mypy and basedpyright both run in strict mode. basedpyright is the checker built into Zed, and its settings in `pyproject.toml` point it at `.venv`.
 
 The tests use fake HTTP responses, so they need neither a key nor a network connection.
 
